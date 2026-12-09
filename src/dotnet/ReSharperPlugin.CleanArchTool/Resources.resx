@@ -126,4 +126,13 @@
     <data name="CreateConstructorInClass" xml:space="preserve">
         <value>Create constructor in '{0}' and use it</value>
     </data>
+    <data name="PublicPropertySetterWarning" xml:space="preserve">
+        <value>Property of a domain class has a non-private setter. Change it through a dedicated method and make the setter private, so the object stays in a valid state.</value>
+    </data>
+    <data name="MakeSetterPrivate" xml:space="preserve">
+        <value>Make the setter private</value>
+    </data>
+    <data name="PublicPropertySetterEnabled" xml:space="preserve">
+        <value>Suggest private setters instead of public ones</value>
+    </data>
 </root>

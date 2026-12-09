@@ -23,6 +23,11 @@
             <DependentUpon>Resources.pl.resx</DependentUpon>
             <DesignTime>True</DesignTime>
         </Compile>
+        <Compile Update="Resources.pl.Designer.cs">
+          <AutoGen>True</AutoGen>
+          <DependentUpon>Resources.pl.resx</DependentUpon>
+          <DesignTime>True</DesignTime>
+        </Compile>
     </ItemGroup>
 
 </Project>
