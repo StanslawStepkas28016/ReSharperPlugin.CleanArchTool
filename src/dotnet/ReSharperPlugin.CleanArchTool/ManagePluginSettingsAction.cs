@@ -1,3 +1,4 @@
+using System.Linq;
 using JetBrains.Application.DataContext;
 using JetBrains.Application.UI.Actions;
 using JetBrains.Application.UI.ActionsRevised.Menu;
@@ -55,8 +56,8 @@ public class ManagePluginSettingsAction :
 
                 var createConfigFileButton = CreateConfigurationFileButton(lt, settingsStore);
 
-                var analyzersHeader = BeControls.GetHeader
-                    (Resources.AnalyzersHeader, headerStyle: HeaderStyle.SEPARATOR);
+                var generalAnalyzersHeader = BeControls.GetHeader
+                    (Resources.GeneralAnalyzersHeader, headerStyle: HeaderStyle.SEPARATOR);
 
                 var maxClassLinesTextBox = BeControls.GetTextBox(lt, initialText: settings.MaxClassLines.ToString());
                 var maxClassLinesEnabledCheckBox = BeControls
@@ -124,16 +125,45 @@ public class ManagePluginSettingsAction :
                     .Property
                     .Advise(lt, isChecked => checkMultipleMethodsCheckBox.Enabled.Value = isChecked == true);
 
+                var constructorInitializerListEnabledCheckBox = BeControls
+                    .GetCheckBox
+                    (
+                        Resources.ConstructorInitializerListEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.ConstructorInitializerListEnabled)}",
+                        initialValue: settings.ConstructorInitializerListEnabled,
+                        lifetime: lt
+                    );
+
                 var layersHeader = BeControls.GetHeader
                     (Resources.LayersHeader, headerStyle: HeaderStyle.SEPARATOR);
-                
+
+                var layerSelectors = new LayerSelectorGroup
+                (
+                    solution
+                        .GetAllProjects()
+                        .Where(project => project.IsProjectFromUserView())
+                        .Select(project => project.Name)
+                );
+
+                var presentationSelector = layerSelectors.Add
+                    (lt, Resources.PresentationLayer, settings.PresentationLayerProjectFileName);
+                var applicationSelector = layerSelectors.Add
+                    (lt, Resources.ApplicationLayer, settings.ApplicationLayerProjectFileName);
+                var domainSelector = layerSelectors.Add
+                    (lt, Resources.DomainLayer, settings.DomainLayerProjectFileName);
+                var infrastructureSelector = layerSelectors.Add
+                    (lt, Resources.InfrastructureLayer, settings.InfrastructureLayerProjectFileName);
+
+                var cleanArchAnalyzersHeader = BeControls.GetHeader
+                    (Resources.CleanArchAnalyzersHeader, headerStyle: HeaderStyle.SEPARATOR);
+
                 var grid = BeControls
                     .GetGrid();
 
                 grid
                     .AddElement(configHeader)
                     .AddElement(createConfigFileButton)
-                    .AddElement(analyzersHeader)
+                    .AddElement(generalAnalyzersHeader)
                     .AddElement(Resources.MaxClassLines.GetBeLabel())
                     .AddElement(maxClassLinesTextBox)
                     .AddElement(maxClassLinesEnabledCheckBox)
@@ -147,7 +177,17 @@ public class ManagePluginSettingsAction :
                     .AddElement(maxMethodArgumentsTextBox)
                     .AddElement(maxMethodArgumentsEnabledCheckBox)
                     .AddElement(checkMultipleMethodsCheckBox)
-                    .AddElement(layersHeader);
+                    .AddElement(constructorInitializerListEnabledCheckBox)
+                    .AddElement(layersHeader)
+                    .AddElement(Resources.PresentationLayer.GetBeLabel())
+                    .AddElement(presentationSelector.ComboBox)
+                    .AddElement(Resources.ApplicationLayer.GetBeLabel())
+                    .AddElement(applicationSelector.ComboBox)
+                    .AddElement(Resources.DomainLayer.GetBeLabel())
+                    .AddElement(domainSelector.ComboBox)
+                    .AddElement(Resources.InfrastructureLayer.GetBeLabel())
+                    .AddElement(infrastructureSelector.ComboBox)
+                    .AddElement(cleanArchAnalyzersHeader);
 
                 bool TrySubmitData()
                 {
@@ -196,6 +236,13 @@ public class ManagePluginSettingsAction :
                         return false;
                     }
 
+                    var layersProblem = layerSelectors.FindProblem();
+                    if (layersProblem != null)
+                    {
+                        MessageBox.ShowError(layersProblem);
+                        return false;
+                    }
+
                     settings.MaxClassLines = maxClassLines;
                     settings.MaxClassLinesEnabled = maxClassLinesEnabled;
                     settings.MaxClassMethods = maxClassMethods;
@@ -205,6 +252,12 @@ public class ManagePluginSettingsAction :
                     settings.MaxMethodArguments = maxMethodArguments;
                     settings.MaxMethodArgumentsEnabled = maxMethodArgumentsEnabled;
                     settings.CheckMultipleMethods = checkMultipleMethodsEnabled;
+                    settings.ConstructorInitializerListEnabled =
+                        constructorInitializerListEnabledCheckBox.Property.Value == true;
+                    settings.PresentationLayerProjectFileName = presentationSelector.Selection.Value ?? "";
+                    settings.ApplicationLayerProjectFileName = applicationSelector.Selection.Value ?? "";
+                    settings.DomainLayerProjectFileName = domainSelector.Selection.Value ?? "";
+                    settings.InfrastructureLayerProjectFileName = infrastructureSelector.Selection.Value ?? "";
                     settingsStore.SetSettings(settings);
                     solution
                         .GetComponent<IDaemon>()

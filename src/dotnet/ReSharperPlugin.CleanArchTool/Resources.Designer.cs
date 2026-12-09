@@ -165,9 +165,9 @@ namespace ReSharperPlugin.CleanArchTool {
             }
         }
         
-        internal static string AnalyzersHeader {
+        internal static string GeneralAnalyzersHeader {
             get {
-                return ResourceManager.GetString("AnalyzersHeader", resourceCulture);
+                return ResourceManager.GetString("GeneralAnalyzersHeader", resourceCulture);
             }
         }
         
@@ -180,6 +180,84 @@ namespace ReSharperPlugin.CleanArchTool {
         internal static string LayersHeader {
             get {
                 return ResourceManager.GetString("LayersHeader", resourceCulture);
+            }
+        }
+        
+        internal static string PresentationLayer {
+            get {
+                return ResourceManager.GetString("PresentationLayer", resourceCulture);
+            }
+        }
+        
+        internal static string ApplicationLayer {
+            get {
+                return ResourceManager.GetString("ApplicationLayer", resourceCulture);
+            }
+        }
+        
+        internal static string DomainLayer {
+            get {
+                return ResourceManager.GetString("DomainLayer", resourceCulture);
+            }
+        }
+        
+        internal static string InfrastructureLayer {
+            get {
+                return ResourceManager.GetString("InfrastructureLayer", resourceCulture);
+            }
+        }
+        
+        internal static string LayerNotSet {
+            get {
+                return ResourceManager.GetString("LayerNotSet", resourceCulture);
+            }
+        }
+        
+        internal static string LayerProjectMissingSuffix {
+            get {
+                return ResourceManager.GetString("LayerProjectMissingSuffix", resourceCulture);
+            }
+        }
+        
+        internal static string LayerProjectNotFound {
+            get {
+                return ResourceManager.GetString("LayerProjectNotFound", resourceCulture);
+            }
+        }
+        
+        internal static string LayerProjectDuplicate {
+            get {
+                return ResourceManager.GetString("LayerProjectDuplicate", resourceCulture);
+            }
+        }
+        
+        internal static string CleanArchAnalyzersHeader {
+            get {
+                return ResourceManager.GetString("CleanArchAnalyzersHeader", resourceCulture);
+            }
+        }
+        
+        internal static string ConstructorInitializerListWarning {
+            get {
+                return ResourceManager.GetString("ConstructorInitializerListWarning", resourceCulture);
+            }
+        }
+        
+        internal static string UseDirectConstructor {
+            get {
+                return ResourceManager.GetString("UseDirectConstructor", resourceCulture);
+            }
+        }
+        
+        internal static string ConstructorInitializerListEnabled {
+            get {
+                return ResourceManager.GetString("ConstructorInitializerListEnabled", resourceCulture);
+            }
+        }
+        
+        internal static string CreateConstructorInClass {
+            get {
+                return ResourceManager.GetString("CreateConstructorInClass", resourceCulture);
             }
         }
     }
