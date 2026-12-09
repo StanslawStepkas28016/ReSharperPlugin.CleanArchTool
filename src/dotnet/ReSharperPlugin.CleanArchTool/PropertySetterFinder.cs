@@ -6,16 +6,10 @@ using JetBrains.ReSharper.Psi.Tree;
 namespace ReSharperPlugin.CleanArchTool;
 
 /// <summary>
-///     Finds properties of classes from the solution that are assigned from outside of their class
-///     although they could have a private setter.
+///     Responsible for finding properties of classes from the solution that are assigned outside their class.
 /// </summary>
 public static class PropertySetterFinder
 {
-    /// <summary>
-    ///     The property assigned by <c>c.Name = "x"</c> when its setter is not private, or null.
-    ///     Assignments inside the declaring class, init-only setters and members that cannot have
-    ///     a private setter (abstract, virtual, override, interface members) are left alone.
-    /// </summary>
     public static IProperty FindAssignedPropertyWithOpenSetter(
         IAssignmentExpression assignment
     )
@@ -28,7 +22,7 @@ public static class PropertySetterFinder
         if (property.ExplicitImplementations.Count > 0) return null;
 
         var setter = property.Setter;
-        if (setter == null || setter.GetAccessRights() == AccessRights.PRIVATE) return null;
+        if (setter == null || setter.GetAccessRights() != AccessRights.PUBLIC) return null;
 
         var declaration = GetPropertyDeclaration(property);
         if (declaration?.AccessorDeclarations.All(accessor => accessor.Kind != AccessorKind.SETTER) != false)
