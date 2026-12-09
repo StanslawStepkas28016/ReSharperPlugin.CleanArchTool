@@ -119,4 +119,13 @@
     <data name="CreateConstructorInClass" xml:space="preserve">
         <value>Utwórz konstruktor w '{0}' i użyj go</value>
     </data>
+    <data name="PublicPropertySetterWarning" xml:space="preserve">
+        <value>Property ma publiczy setter. Rozważ zmianę settera na prywatny oraz stworzenie dedykowaną metodę do jego modyfikacji. W ten sposób zapobiegniesz niekontrolowanej modyfikacji obiektu.</value>
+    </data>
+    <data name="MakeSetterPrivate" xml:space="preserve">
+        <value>Ustaw setter jako prywatny</value>
+    </data>
+    <data name="PublicPropertySetterEnabled" xml:space="preserve">
+        <value>Sugeruj prywatne settery zamiast publicznych</value>
+    </data>
 </root>

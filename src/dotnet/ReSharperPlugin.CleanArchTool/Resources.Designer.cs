@@ -260,5 +260,23 @@ namespace ReSharperPlugin.CleanArchTool {
                 return ResourceManager.GetString("CreateConstructorInClass", resourceCulture);
             }
         }
+        
+        internal static string PublicPropertySetterWarning {
+            get {
+                return ResourceManager.GetString("PublicPropertySetterWarning", resourceCulture);
+            }
+        }
+        
+        internal static string MakeSetterPrivate {
+            get {
+                return ResourceManager.GetString("MakeSetterPrivate", resourceCulture);
+            }
+        }
+        
+        internal static string PublicPropertySetterEnabled {
+            get {
+                return ResourceManager.GetString("PublicPropertySetterEnabled", resourceCulture);
+            }
+        }
     }
 }

@@ -134,6 +134,15 @@ public class ManagePluginSettingsAction :
                         lifetime: lt
                     );
 
+                var publicPropertySetterEnabledCheckBox = BeControls
+                    .GetCheckBox
+                    (
+                        Resources.PublicPropertySetterEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PublicPropertySetterEnabled)}",
+                        initialValue: settings.PublicPropertySetterEnabled,
+                        lifetime: lt
+                    );
+
                 var layersHeader = BeControls.GetHeader
                     (Resources.LayersHeader, headerStyle: HeaderStyle.SEPARATOR);
 
@@ -187,7 +196,8 @@ public class ManagePluginSettingsAction :
                     .AddElement(Resources.InfrastructureLayer.GetBeLabel())
                     .AddElement(infrastructureSelector.ComboBox)
                     .AddElement(cleanArchAnalyzersHeader)
-                    .AddElement(constructorInitializerListEnabledCheckBox);
+                    .AddElement(constructorInitializerListEnabledCheckBox)
+                    .AddElement(publicPropertySetterEnabledCheckBox);
 
                 bool TrySubmitData()
                 {
@@ -254,6 +264,7 @@ public class ManagePluginSettingsAction :
                     settings.CheckMultipleMethods = checkMultipleMethodsEnabled;
                     settings.ConstructorInitializerListEnabled =
                         constructorInitializerListEnabledCheckBox.Property.Value == true;
+                    settings.PublicPropertySetterEnabled = publicPropertySetterEnabledCheckBox.Property.Value == true;
                     settings.PresentationLayerProjectFileName = presentationSelector.Selection.Value ?? "";
                     settings.ApplicationLayerProjectFileName = applicationSelector.Selection.Value ?? "";
                     settings.DomainLayerProjectFileName = domainSelector.Selection.Value ?? "";
