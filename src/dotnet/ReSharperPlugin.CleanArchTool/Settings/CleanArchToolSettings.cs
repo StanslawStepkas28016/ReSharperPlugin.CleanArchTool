@@ -24,6 +24,8 @@ public class CleanArchToolSettings
 
     public bool CheckMultipleMethods { get; set; } = true;
 
+    public bool ConstructorInitializerListEnabled { get; set; } = true;
+
     public string PresentationLayerProjectFileName { get; set; } = "";
 
     public string ApplicationLayerProjectFileName { get; set; } = "";

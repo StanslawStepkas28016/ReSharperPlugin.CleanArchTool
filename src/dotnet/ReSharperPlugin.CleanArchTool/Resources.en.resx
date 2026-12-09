@@ -75,13 +75,52 @@
     <data name="CheckBoxEnabled" xml:space="preserve">
         <value>Enable</value>
     </data>
-    <data name="AnalyzersHeader" xml:space="preserve">
-        <value>Analyzers</value>
+    <data name="GeneralAnalyzersHeader" xml:space="preserve">
+        <value>General analyzers</value>
     </data>
     <data name="ConfigHeader" xml:space="preserve">
         <value>Configuration file</value>
     </data>
     <data name="LayersHeader" xml:space="preserve">
         <value>Clean Architecture layers</value>
+    </data>
+    <data name="PresentationLayer" xml:space="preserve">
+        <value>Presentation layer</value>
+    </data>
+    <data name="ApplicationLayer" xml:space="preserve">
+        <value>Application layer</value>
+    </data>
+    <data name="DomainLayer" xml:space="preserve">
+        <value>Domain layer</value>
+    </data>
+    <data name="InfrastructureLayer" xml:space="preserve">
+        <value>Infrastructure layer</value>
+    </data>
+    <data name="LayerNotSet" xml:space="preserve">
+        <value>(not set)</value>
+    </data>
+    <data name="LayerProjectMissingSuffix" xml:space="preserve">
+        <value>(not found)</value>
+    </data>
+    <data name="LayerProjectNotFound" xml:space="preserve">
+        <value>Project '{0}' assigned to the {1} was not found in the solution. Pick another project or choose (not set).</value>
+    </data>
+    <data name="LayerProjectDuplicate" xml:space="preserve">
+        <value>Project '{0}' is assigned to both the {1} and the {2}. Every layer needs a different project.</value>
+    </data>
+    <data name="CleanArchAnalyzersHeader" xml:space="preserve">
+        <value>Clean Architecture analyzers</value>
+    </data>
+    <data name="ConstructorInitializerListWarning" xml:space="preserve">
+        <value>Object initializer is used. Prefer a constructor call, so that the object is always created in a valid state.</value>
+    </data>
+    <data name="UseDirectConstructor" xml:space="preserve">
+        <value>Use a direct constructor</value>
+    </data>
+    <data name="ConstructorInitializerListEnabled" xml:space="preserve">
+        <value>Suggest constructors instead of object initializers</value>
+    </data>
+    <data name="CreateConstructorInClass" xml:space="preserve">
+        <value>Create constructor in '{0}' and use it</value>
     </data>
 </root>

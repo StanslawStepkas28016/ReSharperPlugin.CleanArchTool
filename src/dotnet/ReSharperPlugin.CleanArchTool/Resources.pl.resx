@@ -71,13 +71,52 @@
     <data name="CheckBoxEnabled" xml:space="preserve">
         <value>Włącz</value>
     </data>
-    <data name="AnalyzersHeader" xml:space="preserve">
-        <value>Analizatory</value>
+    <data name="GeneralAnalyzersHeader" xml:space="preserve">
+        <value>Główne analizatory</value>
     </data>
     <data name="ConfigHeader" xml:space="preserve">
         <value>Plik konfiguracyjny</value>
     </data>
     <data name="LayersHeader" xml:space="preserve">
         <value>Warstwy Clean Architecture</value>
+    </data>
+    <data name="PresentationLayer" xml:space="preserve">
+        <value>Warstwa prezentacji</value>
+    </data>
+    <data name="ApplicationLayer" xml:space="preserve">
+        <value>Warstwa aplikacji</value>
+    </data>
+    <data name="DomainLayer" xml:space="preserve">
+        <value>Warstwa domeny</value>
+    </data>
+    <data name="InfrastructureLayer" xml:space="preserve">
+        <value>Warstwa infrastruktury</value>
+    </data>
+    <data name="LayerNotSet" xml:space="preserve">
+        <value>(nie ustawiono)</value>
+    </data>
+    <data name="LayerProjectMissingSuffix" xml:space="preserve">
+        <value>(nie znaleziono)</value>
+    </data>
+    <data name="LayerProjectNotFound" xml:space="preserve">
+        <value>Projekt '{0}' przypisany do warstwy "{1}" nie został znaleziony w solucji. Wybierz inny projekt lub opcję (nie ustawiono).</value>
+    </data>
+    <data name="LayerProjectDuplicate" xml:space="preserve">
+        <value>Projekt '{0}' jest przypisany jednocześnie do warstwy "{1}" i "{2}". Każda warstwa wymaga innego projektu.</value>
+    </data>
+    <data name="CleanArchAnalyzersHeader" xml:space="preserve">
+        <value>Analizatory dla Clean Architecture</value>
+    </data>
+    <data name="ConstructorInitializerListWarning" xml:space="preserve">
+        <value>Użyto inicjalizatora obiektu. Aby zapobiegać niekontrolowanemu tworzeniu obiektów, korzystaj z konkretnego konstruktora.</value>
+    </data>
+    <data name="UseDirectConstructor" xml:space="preserve">
+        <value>Użyj konstruktora</value>
+    </data>
+    <data name="ConstructorInitializerListEnabled" xml:space="preserve">
+        <value>Sugeruj konstruktory zamiast inicjalizatorów obiektów</value>
+    </data>
+    <data name="CreateConstructorInClass" xml:space="preserve">
+        <value>Utwórz konstruktor w '{0}' i użyj go</value>
     </data>
 </root>
