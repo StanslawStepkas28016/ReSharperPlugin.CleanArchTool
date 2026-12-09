@@ -177,7 +177,6 @@ public class ManagePluginSettingsAction :
                     .AddElement(maxMethodArgumentsTextBox)
                     .AddElement(maxMethodArgumentsEnabledCheckBox)
                     .AddElement(checkMultipleMethodsCheckBox)
-                    .AddElement(constructorInitializerListEnabledCheckBox)
                     .AddElement(layersHeader)
                     .AddElement(Resources.PresentationLayer.GetBeLabel())
                     .AddElement(presentationSelector.ComboBox)
@@ -187,7 +186,8 @@ public class ManagePluginSettingsAction :
                     .AddElement(domainSelector.ComboBox)
                     .AddElement(Resources.InfrastructureLayer.GetBeLabel())
                     .AddElement(infrastructureSelector.ComboBox)
-                    .AddElement(cleanArchAnalyzersHeader);
+                    .AddElement(cleanArchAnalyzersHeader)
+                    .AddElement(constructorInitializerListEnabledCheckBox);
 
                 bool TrySubmitData()
                 {
