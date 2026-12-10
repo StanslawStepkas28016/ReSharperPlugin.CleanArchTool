@@ -141,4 +141,13 @@
     <data name="ConcreteDependencyEnabled" xml:space="preserve">
         <value>Suggest interfaces instead of injected concrete classes</value>
     </data>
+    <data name="DomainExternalLibrariesNotification" xml:space="preserve">
+        <value>Domain project '{0}' references external libraries: {1}. The Domain layer should not depend on them. Remove them or mark them as shared libraries in the plugin settings.</value>
+    </data>
+    <data name="DomainExternalLibrariesEnabled" xml:space="preserve">
+        <value>Notify about external libraries in the Domain project</value>
+    </data>
+    <data name="SharedLibraries" xml:space="preserve">
+        <value>Marked as shared libs (separated by commas)</value>
+    </data>
 </root>

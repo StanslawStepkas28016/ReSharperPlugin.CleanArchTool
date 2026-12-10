@@ -24,11 +24,13 @@ public class CleanArchToolSettings
 
     public bool CheckMultipleMethods { get; set; } = true;
 
-    public bool ConstructorInitializerListEnabled { get; set; } = true;
+    public bool PreventObjectInitializerCallsEnabled { get; set; } = true;
 
-    public bool PublicPropertySetterEnabled { get; set; } = true;
+    public bool PreventPublicPropertySetterEnabled { get; set; } = true;
 
     public bool PreventConcreteDependencyEnabled { get; set; } = true;
+
+    public bool PreventDomainExternalLibrariesEnabled { get; set; } = true;
 
     public string PresentationLayerProjectFileName { get; set; } = "";
 
@@ -38,7 +40,8 @@ public class CleanArchToolSettings
 
     public string DomainLayerProjectFileName { get; set; } = "";
 
-    public string SharedLibrariesPackageNames { get; set; }
+    /// <summary>Libraries the Domain project may reference, separated by commas.</summary>
+    public string SharedLibrariesPackageNames { get; set; } = "";
 
     public CleanArchToolSettings Clone()
     {

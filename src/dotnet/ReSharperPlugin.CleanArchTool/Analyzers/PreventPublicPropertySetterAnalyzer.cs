@@ -17,7 +17,7 @@ namespace ReSharperPlugin.CleanArchTool.Analyzers;
     HighlightingTypes =
         [typeof(PropertyWarning)]
 )]
-public class PublicPropertySetterAnalyzer : ElementProblemAnalyzer<IAssignmentExpression>
+public class PreventPublicPropertySetterAnalyzer : ElementProblemAnalyzer<IAssignmentExpression>
 {
     protected override void Run(
         IAssignmentExpression assignmentExpression,
@@ -30,7 +30,7 @@ public class PublicPropertySetterAnalyzer : ElementProblemAnalyzer<IAssignmentEx
             .GetComponent<CleanArchToolSettingsStore>()
             .GetSettings();
 
-        if (!settings.PublicPropertySetterEnabled) return;
+        if (!settings.PreventPublicPropertySetterEnabled) return;
 
         // Only objects of the domain layer are analyzed - without a configured domain project there is nothing to check.
         var domainProjectName = settings.DomainLayerProjectFileName;

@@ -129,8 +129,8 @@ public class ManagePluginSettingsAction :
                     .GetCheckBox
                     (
                         Resources.ConstructorInitializerListEnabled,
-                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.ConstructorInitializerListEnabled)}",
-                        initialValue: settings.ConstructorInitializerListEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PreventObjectInitializerCallsEnabled)}",
+                        initialValue: settings.PreventObjectInitializerCallsEnabled,
                         lifetime: lt
                     );
 
@@ -138,8 +138,8 @@ public class ManagePluginSettingsAction :
                     .GetCheckBox
                     (
                         Resources.PublicPropertySetterEnabled,
-                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PublicPropertySetterEnabled)}",
-                        initialValue: settings.PublicPropertySetterEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PreventPublicPropertySetterEnabled)}",
+                        initialValue: settings.PreventPublicPropertySetterEnabled,
                         lifetime: lt
                     );
 
@@ -151,6 +151,21 @@ public class ManagePluginSettingsAction :
                         initialValue: settings.PreventConcreteDependencyEnabled,
                         lifetime: lt
                     );
+
+                var domainExternalLibrariesEnabledCheckBox = BeControls
+                    .GetCheckBox
+                    (
+                        Resources.DomainExternalLibrariesEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PreventDomainExternalLibrariesEnabled)}",
+                        initialValue: settings.PreventDomainExternalLibrariesEnabled,
+                        lifetime: lt
+                    );
+
+                var sharedLibrariesTextBox = BeControls.GetTextBox
+                    (lt, initialText: settings.SharedLibrariesPackageNames ?? "");
+                domainExternalLibrariesEnabledCheckBox
+                    .Property
+                    .Advise(lt, isChecked => sharedLibrariesTextBox.Enabled.Value = isChecked == true);
 
                 var layersHeader = BeControls.GetHeader
                     (Resources.LayersHeader, headerStyle: HeaderStyle.SEPARATOR);
@@ -207,7 +222,10 @@ public class ManagePluginSettingsAction :
                     .AddElement(cleanArchAnalyzersHeader)
                     .AddElement(constructorInitializerListEnabledCheckBox)
                     .AddElement(publicPropertySetterEnabledCheckBox)
-                    .AddElement(concreteDependencyEnabledCheckBox);
+                    .AddElement(concreteDependencyEnabledCheckBox)
+                    .AddElement(domainExternalLibrariesEnabledCheckBox)
+                    .AddElement(Resources.SharedLibraries.GetBeLabel())
+                    .AddElement(sharedLibrariesTextBox);
 
                 bool TrySubmitData()
                 {
@@ -272,10 +290,13 @@ public class ManagePluginSettingsAction :
                     settings.MaxMethodArguments = maxMethodArguments;
                     settings.MaxMethodArgumentsEnabled = maxMethodArgumentsEnabled;
                     settings.CheckMultipleMethods = checkMultipleMethodsEnabled;
-                    settings.ConstructorInitializerListEnabled =
+                    settings.PreventObjectInitializerCallsEnabled =
                         constructorInitializerListEnabledCheckBox.Property.Value == true;
-                    settings.PublicPropertySetterEnabled = publicPropertySetterEnabledCheckBox.Property.Value == true;
+                    settings.PreventPublicPropertySetterEnabled = publicPropertySetterEnabledCheckBox.Property.Value == true;
                     settings.PreventConcreteDependencyEnabled = concreteDependencyEnabledCheckBox.Property.Value == true;
+                    settings.PreventDomainExternalLibrariesEnabled =
+                        domainExternalLibrariesEnabledCheckBox.Property.Value == true;
+                    settings.SharedLibrariesPackageNames = sharedLibrariesTextBox.Text.Value ?? "";
                     settings.PresentationLayerProjectFileName = presentationSelector.Selection.Value ?? "";
                     settings.ApplicationLayerProjectFileName = applicationSelector.Selection.Value ?? "";
                     settings.DomainLayerProjectFileName = domainSelector.Selection.Value ?? "";
@@ -284,6 +305,9 @@ public class ManagePluginSettingsAction :
                     solution
                         .GetComponent<IDaemon>()
                         .Invalidate();
+                    solution
+                        .GetComponent<DomainDependencyNotifier>()
+                        .Check();
 
                     return true;
                 }

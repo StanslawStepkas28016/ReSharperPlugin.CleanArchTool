@@ -296,5 +296,23 @@ namespace ReSharperPlugin.CleanArchTool {
                 return ResourceManager.GetString("ConcreteDependencyEnabled", resourceCulture);
             }
         }
+        
+        internal static string DomainExternalLibrariesNotification {
+            get {
+                return ResourceManager.GetString("DomainExternalLibrariesNotification", resourceCulture);
+            }
+        }
+        
+        internal static string DomainExternalLibrariesEnabled {
+            get {
+                return ResourceManager.GetString("DomainExternalLibrariesEnabled", resourceCulture);
+            }
+        }
+        
+        internal static string SharedLibraries {
+            get {
+                return ResourceManager.GetString("SharedLibraries", resourceCulture);
+            }
+        }
     }
 }
