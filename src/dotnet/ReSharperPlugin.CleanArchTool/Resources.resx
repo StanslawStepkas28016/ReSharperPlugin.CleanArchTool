@@ -135,4 +135,13 @@
     <data name="PublicPropertySetterEnabled" xml:space="preserve">
         <value>Suggest private setters instead of public ones</value>
     </data>
+    <data name="ConcreteDependencyWarning" xml:space="preserve">
+        <value>A concrete class is injected. Depend on an abstraction (interface) instead, so the dependency can be replaced and the layers stay decoupled.</value>
+    </data>
+    <data name="UseInterfaceDependency" xml:space="preserve">
+        <value>Inject interface {0} instead</value>
+    </data>
+    <data name="ConcreteDependencyEnabled" xml:space="preserve">
+        <value>Suggest interfaces instead of injected concrete classes</value>
+    </data>
 </root>

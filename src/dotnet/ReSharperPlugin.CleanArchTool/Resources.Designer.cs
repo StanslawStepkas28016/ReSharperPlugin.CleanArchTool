@@ -278,5 +278,23 @@ namespace ReSharperPlugin.CleanArchTool {
                 return ResourceManager.GetString("PublicPropertySetterEnabled", resourceCulture);
             }
         }
+        
+        internal static string ConcreteDependencyWarning {
+            get {
+                return ResourceManager.GetString("ConcreteDependencyWarning", resourceCulture);
+            }
+        }
+        
+        internal static string UseInterfaceDependency {
+            get {
+                return ResourceManager.GetString("UseInterfaceDependency", resourceCulture);
+            }
+        }
+        
+        internal static string ConcreteDependencyEnabled {
+            get {
+                return ResourceManager.GetString("ConcreteDependencyEnabled", resourceCulture);
+            }
+        }
     }
 }

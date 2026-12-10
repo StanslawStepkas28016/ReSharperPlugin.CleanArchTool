@@ -128,4 +128,13 @@
     <data name="PublicPropertySetterEnabled" xml:space="preserve">
         <value>Sugeruj prywatne settery zamiast publicznych</value>
     </data>
+    <data name="ConcreteDependencyWarning" xml:space="preserve">
+        <value>Wstrzykiwana jest konkretna klasa. Rozważ zmianę tej klasy na jej interfejs, w ten sposób wyeliminujesz coupling swojej klasy.</value>
+    </data>
+    <data name="UseInterfaceDependency" xml:space="preserve">
+        <value>Wstrzyknij interfejs '{0}'</value>
+    </data>
+    <data name="ConcreteDependencyEnabled" xml:space="preserve">
+        <value>Sugeruj interfejsy zamiast konkretnych klas</value>
+    </data>
 </root>

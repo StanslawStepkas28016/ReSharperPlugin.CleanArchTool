@@ -143,6 +143,15 @@ public class ManagePluginSettingsAction :
                         lifetime: lt
                     );
 
+                var concreteDependencyEnabledCheckBox = BeControls
+                    .GetCheckBox
+                    (
+                        Resources.ConcreteDependencyEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PreventConcreteDependencyEnabled)}",
+                        initialValue: settings.PreventConcreteDependencyEnabled,
+                        lifetime: lt
+                    );
+
                 var layersHeader = BeControls.GetHeader
                     (Resources.LayersHeader, headerStyle: HeaderStyle.SEPARATOR);
 
@@ -197,7 +206,8 @@ public class ManagePluginSettingsAction :
                     .AddElement(infrastructureSelector.ComboBox)
                     .AddElement(cleanArchAnalyzersHeader)
                     .AddElement(constructorInitializerListEnabledCheckBox)
-                    .AddElement(publicPropertySetterEnabledCheckBox);
+                    .AddElement(publicPropertySetterEnabledCheckBox)
+                    .AddElement(concreteDependencyEnabledCheckBox);
 
                 bool TrySubmitData()
                 {
@@ -265,6 +275,7 @@ public class ManagePluginSettingsAction :
                     settings.ConstructorInitializerListEnabled =
                         constructorInitializerListEnabledCheckBox.Property.Value == true;
                     settings.PublicPropertySetterEnabled = publicPropertySetterEnabledCheckBox.Property.Value == true;
+                    settings.PreventConcreteDependencyEnabled = concreteDependencyEnabledCheckBox.Property.Value == true;
                     settings.PresentationLayerProjectFileName = presentationSelector.Selection.Value ?? "";
                     settings.ApplicationLayerProjectFileName = applicationSelector.Selection.Value ?? "";
                     settings.DomainLayerProjectFileName = domainSelector.Selection.Value ?? "";
