@@ -129,8 +129,8 @@ public class ManagePluginSettingsAction :
                     .GetCheckBox
                     (
                         Resources.ConstructorInitializerListEnabled,
-                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.ConstructorInitializerListEnabled)}",
-                        initialValue: settings.ConstructorInitializerListEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PreventObjectInitializerCallsEnabled)}",
+                        initialValue: settings.PreventObjectInitializerCallsEnabled,
                         lifetime: lt
                     );
 
@@ -138,8 +138,8 @@ public class ManagePluginSettingsAction :
                     .GetCheckBox
                     (
                         Resources.PublicPropertySetterEnabled,
-                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PublicPropertySetterEnabled)}",
-                        initialValue: settings.PublicPropertySetterEnabled,
+                        $"{nameof(ManagePluginSettingsAction)}.{nameof(settings.PreventPublicPropertySetterEnabled)}",
+                        initialValue: settings.PreventPublicPropertySetterEnabled,
                         lifetime: lt
                     );
 
@@ -272,9 +272,9 @@ public class ManagePluginSettingsAction :
                     settings.MaxMethodArguments = maxMethodArguments;
                     settings.MaxMethodArgumentsEnabled = maxMethodArgumentsEnabled;
                     settings.CheckMultipleMethods = checkMultipleMethodsEnabled;
-                    settings.ConstructorInitializerListEnabled =
+                    settings.PreventObjectInitializerCallsEnabled =
                         constructorInitializerListEnabledCheckBox.Property.Value == true;
-                    settings.PublicPropertySetterEnabled = publicPropertySetterEnabledCheckBox.Property.Value == true;
+                    settings.PreventPublicPropertySetterEnabled = publicPropertySetterEnabledCheckBox.Property.Value == true;
                     settings.PreventConcreteDependencyEnabled = concreteDependencyEnabledCheckBox.Property.Value == true;
                     settings.PresentationLayerProjectFileName = presentationSelector.Selection.Value ?? "";
                     settings.ApplicationLayerProjectFileName = applicationSelector.Selection.Value ?? "";

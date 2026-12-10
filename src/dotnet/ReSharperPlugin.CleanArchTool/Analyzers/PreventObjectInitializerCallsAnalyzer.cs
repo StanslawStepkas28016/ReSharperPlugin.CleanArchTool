@@ -16,7 +16,7 @@ namespace ReSharperPlugin.CleanArchTool.Analyzers;
     HighlightingTypes =
         [typeof(ConstructorInitializerWarning)]
 )]
-public class ConstructorInitializerListAnalyzer : ElementProblemAnalyzer<IObjectCreationExpression>
+public class PreventObjectInitializerCallsAnalyzer : ElementProblemAnalyzer<IObjectCreationExpression>
 {
     protected override void Run(
         IObjectCreationExpression objectCreationExpression,
@@ -29,7 +29,7 @@ public class ConstructorInitializerListAnalyzer : ElementProblemAnalyzer<IObject
             .GetComponent<CleanArchToolSettingsStore>()
             .GetSettings();
 
-        if (!settings.ConstructorInitializerListEnabled) return;
+        if (!settings.PreventObjectInitializerCallsEnabled) return;
 
         if (!DirectConstructorFinder.HasObjectInitializer(objectCreationExpression)) return;
 

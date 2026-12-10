@@ -24,9 +24,9 @@ public class CleanArchToolSettings
 
     public bool CheckMultipleMethods { get; set; } = true;
 
-    public bool ConstructorInitializerListEnabled { get; set; } = true;
+    public bool PreventObjectInitializerCallsEnabled { get; set; } = true;
 
-    public bool PublicPropertySetterEnabled { get; set; } = true;
+    public bool PreventPublicPropertySetterEnabled { get; set; } = true;
 
     public bool PreventConcreteDependencyEnabled { get; set; } = true;
 
