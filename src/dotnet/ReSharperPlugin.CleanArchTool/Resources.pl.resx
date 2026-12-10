@@ -137,4 +137,13 @@
     <data name="ConcreteDependencyEnabled" xml:space="preserve">
         <value>Sugeruj interfejsy zamiast konkretnych klas</value>
     </data>
+    <data name="DomainExternalLibrariesNotification" xml:space="preserve">
+        <value>Projekt Domain '{0}' odwołuje się do zewnętrznych bibliotek: {1}. Rozważ usunięcie referencji do zewnętrznych bibliotek lub oznacz jako biblioteki współdzielone w ustawieniach wtyczki.</value>
+    </data>
+    <data name="DomainExternalLibrariesEnabled" xml:space="preserve">
+        <value>Powiadamiaj o zewnętrznych bibliotekach w projekcie Domain</value>
+    </data>
+    <data name="SharedLibraries" xml:space="preserve">
+        <value>Biblioteki współdzielone (oddzielone przecinkami)</value>
+    </data>
 </root>
