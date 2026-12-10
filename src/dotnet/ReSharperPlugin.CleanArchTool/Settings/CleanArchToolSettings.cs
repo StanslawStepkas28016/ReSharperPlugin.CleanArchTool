@@ -28,6 +28,8 @@ public class CleanArchToolSettings
 
     public bool PublicPropertySetterEnabled { get; set; } = true;
 
+    public bool PreventConcreteDependencyEnabled { get; set; } = true;
+
     public string PresentationLayerProjectFileName { get; set; } = "";
 
     public string ApplicationLayerProjectFileName { get; set; } = "";
