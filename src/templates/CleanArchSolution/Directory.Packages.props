@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- These dependecies work on both net9.0 and net10.0 -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.23" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.23" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="9.0.23" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.23" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.23" />
+    <!--#if (EnableSwagger)-->
+    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+    <!--#endif-->
+  </ItemGroup>
+</Project>

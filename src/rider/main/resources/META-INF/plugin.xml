@@ -22,4 +22,9 @@
         </group>
     </actions>
 
+    <applicationListeners>
+        <listener class="com.jetbrains.rider.plugins.cleanarchtool.templates.TemplateInstaller"
+                  topic="com.intellij.ide.AppLifecycleListener"/>
+    </applicationListeners>
+
 </idea-plugin>

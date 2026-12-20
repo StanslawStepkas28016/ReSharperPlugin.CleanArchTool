@@ -181,6 +181,9 @@ tasks.prepareSandbox {
         from(file, { into("${rootProject.name}/dotnet") })
     })
 
+    // Install of CleanArchTool template.
+    from("src/templates", { into("${rootProject.name}/templates") })
+
     doLast {
         dllFiles.forEach({ f ->
             val file = file(f)
