@@ -1,0 +1,20 @@
+{
+  "MaxClassLines": 100,
+  "MaxClassLinesEnabled": true,
+  "MaxClassMethods": 5,
+  "MaxClassMethodsEnabled": true,
+  "MaxCtorArguments": 5,
+  "MaxCtorArgumentsEnabled": true,
+  "MaxMethodArguments": 5,
+  "MaxMethodArgumentsEnabled": true,
+  "CheckMultipleMethods": true,
+  "PreventObjectInitializerCallsEnabled": true,
+  "PreventPublicPropertySetterEnabled": true,
+  "PreventConcreteDependencyEnabled": true,
+  "PreventDomainExternalLibrariesEnabled": true,
+  "PresentationLayerProjectFileName": "CleanArchToolTemplate.API",
+  "ApplicationLayerProjectFileName": "CleanArchToolTemplate.Application",
+  "InfrastructureLayerProjectFileName": "CleanArchToolTemplate.Infrastructure",
+  "DomainLayerProjectFileName": "CleanArchToolTemplate.Domain",
+  "SharedLibrariesPackageNames": ""
+}

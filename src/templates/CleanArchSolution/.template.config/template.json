@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "CleanArchTool",
+  "classifications": [ "Web", "API", "Clean Architecture" ],
+  "identity": "CleanArchTool.Template.Solution",
+  "name": "Clean Architecture Solution (CleanArchTool)",
+  "description": "ASP.NET Core Web API solution split into API, Application, Domain and Infrastructure projects, with the CleanArchTool plugin already configured for those layers. Bundled with central package managing, ability to choose framework and ability to use swagger.",
+  "shortName": "cleanarch",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "CleanArchToolTemplate",
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "datatype": "choice",
+      "description": "The target framework for the projects.",
+      "defaultValue": "net10.0",
+      "replaces": "net10.0",
+      "choices": [
+        { "choice": "net10.0", "description": ".NET 10.0 (Long Term Support)" },
+        { "choice": "net9.0", "description": ".NET 9.0 (Standard Term Support)" }
+      ]
+    },
+    "EnableSwagger": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "displayName": "Enable Swagger UI",
+      "description": "Adds Swagger UI (Swashbuckle) on top of the built-in OpenAPI document, available in the Development environment at /swagger."
+    }
+  },
+  "preferNameDirectory": true,
+  "defaultName": "CleanArchSolution",
+  "sources": [
+    {
+      "exclude": [
+        ".template.config/**",
+        "**/.idea/**",
+        "**/.vs/**",
+        "**/.DS_Store",
+        "**/*.user",
+        "**/bin/**",
+        "**/obj/**"
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    { "path": "CleanArchToolTemplate.slnx" }
+  ]
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CleanArchToolTemplate.API\CleanArchToolTemplate.API.csproj" />
+  <Project Path="CleanArchToolTemplate.Application/CleanArchToolTemplate.Application.csproj" />
+  <Project Path="CleanArchToolTemplate.Domain/CleanArchToolTemplate.Domain.csproj" />
+  <Project Path="CleanArchToolTemplate.Infrastructure/CleanArchToolTemplate.Infrastructure.csproj" />
+</Solution>
